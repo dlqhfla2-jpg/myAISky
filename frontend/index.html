@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>myAISky · AI Weather & Agent Monitoring Dashboard</title>
+<link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>myAISky</h1>
+      <p class="subtitle">AI Weather &amp; Agent Monitoring Dashboard</p>
+    </div>
+    <span class="badge"><span class="dot"></span>24/7 Sandbox Active</span>
+  </header>
+
+  <section class="stats">
+    <div class="card stat"><div class="label">현재 기온</div><div class="value" id="st-temp">--</div></div>
+    <div class="card stat"><div class="label">습도</div><div class="value" id="st-hum">--</div></div>
+    <div class="card stat"><div class="label">풍속</div><div class="value" id="st-wind">--</div></div>
+    <div class="card stat"><div class="label">하늘 상태</div><div class="value" id="st-cond">--</div></div>
+  </section>
+
+  <section class="main">
+    <div class="card">
+      <h2>실시간 기상 데이터 분석 · 온도 트렌드</h2>
+      <svg id="trend" class="chart" viewBox="0 0 600 200" role="img" aria-label="시간별 기온 추이"></svg>
+      <p class="chart-note" id="trend-note">데이터를 불러오는 중…</p>
+      <div class="details">
+        <div><small>도시</small><span id="d-city">--</span></div>
+        <div><small>데이터 소스</small><span id="d-source">--</span></div>
+        <div><small>관측 기준</small><span id="d-updated">--</span></div>
+        <div><small>분석</small><span id="analysis">--</span></div>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <h2>AI 에이전트 실시간 로그</h2>
+      <div class="log-list" id="logs">
+        <div><span class="ts">[시스템]</span> <span class="lv-info">에이전트 로그 스트림 대기 중</span></div>
+        <div><span class="ts">[샘플]</span> <span class="lv-agent">monitor-agent: 센서 헬스체크 정상</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card control">
+    <h2>Manual Control Panel</h2>
+    <div class="control-row">
+      <button class="btn-primary" id="btn-sync">데이터 동기화</button>
+      <button class="btn-ghost" id="btn-report">리포트 생성</button>
+      <span id="status">대기 중</span>
+    </div>
+  </section>
+
+  <footer>myAISky v0.1.0 · 1교시 백엔드 (FastAPI)</footer>
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

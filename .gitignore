@@ -1,5 +1,13 @@
-﻿__pycache__/
+﻿# Python
+__pycache__/
 *.pyc
 .venv/
 venv/
+
+# Secrets
 .env
+
+# SQLite local data
+*.db
+*.sqlite3
+

@@ -260,7 +260,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     }
   }
   .wrap {
-    max-width: 1200px;
+    /* 좌우 여백을 넓게 두어 양쪽 랜드마크(에펠탑·빅벤)가 가려지지 않도록 폭을 제한 */
+    max-width: min(760px, 58vw);
     margin: 40px auto;
     padding: 28px 32px 32px;
     background: var(--cream-glass);
@@ -330,10 +331,12 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   .btn-ghost { background: #F1ECE2; color: var(--ink); }
   #status { margin-left: auto; font-size: 13px; color: var(--muted); }
   footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .main { grid-template-columns: 1fr; }
-    .wrap { margin: 16px; padding: 20px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { max-width: none; margin: 16px; padding: 20px; }
   }
   @media (max-width: 520px) {
     .stats { grid-template-columns: 1fr; }

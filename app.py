@@ -243,21 +243,14 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     min-height: 100vh;
     font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
     color: var(--ink);
-    background-color: #9FB8C9;
+    background-color: #F7F9FC;           /* 이미지 위쪽 빈 공간(하늘색) */
     background-image: url('/images/sky.jpg');
-    background-size: cover;
-    background-position: center bottom;   /* 에펠탑(왼쪽)·빅벤(오른쪽) 받침이 보이도록 하단 기준 */
+    /* 지평선 아래를 잘라낸 이미지는 가로 전체 폭에 맞추고 하단 기준으로 배치 →
+       에펠탑(왼쪽)·빅벤(오른쪽)이 화면 밖으로 잘리지 않음 */
+    background-size: 100% auto;
+    background-position: center bottom;
     background-repeat: no-repeat;
     background-attachment: fixed;
-  }
-  /* 가로가 좁은 화면(16:9보다 세로가 긴 화면)에서는 cover 시 양쪽 랜드마크가 잘리므로
-     이미지 전체 폭을 맞추고 위쪽 빈 공간은 하늘색으로 채움 */
-  @media (max-aspect-ratio: 16/9) {
-    body {
-      background-color: #EEF3F8;
-      background-size: 100% auto;
-      background-position: center bottom;
-    }
   }
   .wrap {
     /* 좌우 여백을 넓게 두어 양쪽 랜드마크(에펠탑·빅벤)가 가려지지 않도록 폭을 제한 */

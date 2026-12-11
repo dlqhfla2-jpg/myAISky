@@ -246,9 +246,18 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     background-color: #9FB8C9;
     background-image: url('/images/sky.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: center bottom;   /* 에펠탑(왼쪽)·빅벤(오른쪽) 받침이 보이도록 하단 기준 */
     background-repeat: no-repeat;
     background-attachment: fixed;
+  }
+  /* 가로가 좁은 화면(16:9보다 세로가 긴 화면)에서는 cover 시 양쪽 랜드마크가 잘리므로
+     이미지 전체 폭을 맞추고 위쪽 빈 공간은 하늘색으로 채움 */
+  @media (max-aspect-ratio: 16/9) {
+    body {
+      background-color: #EEF3F8;
+      background-size: 100% auto;
+      background-position: center bottom;
+    }
   }
   .wrap {
     max-width: 1200px;
